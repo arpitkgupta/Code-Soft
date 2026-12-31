@@ -1,4 +1,3 @@
-
 import java.util.Scanner;
 
 public class StudentGradeCalculator {
@@ -45,13 +44,13 @@ public class StudentGradeCalculator {
                 int numSubjects = Integer.parseInt(scanner.nextLine().trim());
 
                 if (numSubjects <= 0) {
-                    System.out.println("⚠️ Please enter a positive number of subjects.");
+                    System.out.println("Please enter a positive number of subjects.");
                     continue;
                 }
 
                 return numSubjects;
             } catch (NumberFormatException e) {
-                System.out.println("⚠️ Invalid input. Please enter a valid number.");
+                System.out.println("Invalid input. Please enter a valid number.");
             }
         }
     }
@@ -70,15 +69,15 @@ public class StudentGradeCalculator {
                     System.out.print("Subject " + (i + 1) + ": ");
                     double mark = Double.parseDouble(scanner.nextLine().trim());
 
-                    if (mark < 0 || mark > 100) {
-                        System.out.println("⚠️ Marks must be between 0 and 100. Please try again.");
+                    if (!(mark >= 0 && mark <= 100)) { // written this way so "NaN" is refused too
+                        System.out.println("Marks must be between 0 and 100. Please try again.");
                         continue;
                     }
 
                     marks[i] = mark;
                     break;
                 } catch (NumberFormatException e) {
-                    System.out.println("⚠️ Invalid input. Please enter a valid number.");
+                    System.out.println("Invalid input. Please enter a valid number.");
                 }
             }
         }
@@ -149,25 +148,25 @@ public class StudentGradeCalculator {
         System.out.println("\n--- Feedback ---");
         switch (grade) {
             case "A+":
-                System.out.println("🎉 Outstanding performance! Keep up the excellent work!");
+                System.out.println("Outstanding performance! Keep up the excellent work!");
                 break;
             case "A":
-                System.out.println("🌟 Excellent job! You're doing great!");
+                System.out.println("Excellent job! You're doing great!");
                 break;
             case "B":
-                System.out.println("👍 Good work! Aim higher next time!");
+                System.out.println("Good work! Aim higher next time!");
                 break;
             case "C":
-                System.out.println("📚 Fair performance. With more effort, you can improve!");
+                System.out.println("Fair performance. With more effort, you can improve!");
                 break;
             case "D":
-                System.out.println("⚠️ Below average. Review your studies and seek help if needed.");
+                System.out.println("Below average. Review your studies and seek help if needed.");
                 break;
             case "E":
-                System.out.println("❗ Need improvement. Focus on understanding the fundamentals.");
+                System.out.println("Need improvement. Focus on understanding the fundamentals.");
                 break;
             case "F":
-                System.out.println("❌ Failed. Don't get discouraged - use this as motivation to study harder!");
+                System.out.println("Failed. Don't get discouraged - use this as motivation to study harder!");
                 break;
         }
 

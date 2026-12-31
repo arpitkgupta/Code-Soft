@@ -21,7 +21,7 @@ public class ATMInterface {
         BankAccount userAccount = new BankAccount(1000.0); // Starting with $1000
 
         // Create ATM and connect it to the user's account
-        atm = new ATM(userAccount);
+        atm = new ATM(userAccount, scanner);
 
         // Display welcome message
         System.out.println("Welcome to the ATM!");
@@ -50,7 +50,7 @@ public class ATMInterface {
                     System.out.println("\nThank you for using our ATM. Goodbye!");
                     break;
                 default:
-                    System.out.println("⚠️ Invalid choice. Please select a valid option.");
+                    System.out.println("Invalid choice. Please select a valid option.");
             }
 
             if (!exit) {
@@ -86,10 +86,10 @@ public class ATMInterface {
                 if (choice >= 1 && choice <= 4) {
                     return choice;
                 } else {
-                    System.out.print("⚠️ Please enter a number between 1 and 4: ");
+                    System.out.print("Please enter a number between 1 and 4: ");
                 }
             } catch (NumberFormatException e) {
-                System.out.print("⚠️ Invalid input. Please enter a number (1-4): ");
+                System.out.print("Invalid input. Please enter a number (1-4): ");
             }
         }
     }
@@ -99,15 +99,17 @@ public class ATMInterface {
  * Represents the ATM machine with methods for various transactions
  */
 class ATM {
-    Scanner scanner =new Scanner(System.in);
-    private BankAccount account;
+    private final Scanner scanner;
+    private final BankAccount account;
 
     /**
      * Constructor that connects ATM to a bank account
      * @param account the user's bank account
+     * @param scanner the one scanner that reads the keyboard
      */
-    public ATM(BankAccount account) {
+    public ATM(BankAccount account, Scanner scanner) {
         this.account = account;
+        this.scanner = scanner;
     }
 
     /**
@@ -115,7 +117,7 @@ class ATM {
      */
     public void checkBalance() {
         double balance = account.getBalance();
-        System.out.printf("\n✅ Your current balance is: $%.2f\n", balance);
+        System.out.printf("\nYour current balance is: $%.2f\n", balance);
     }
 
     /**
@@ -126,22 +128,22 @@ class ATM {
         double amount = getValidAmount();
 
         if (amount <= 0) {
-            System.out.println("⚠️ Withdrawal amount must be greater than zero.");
+            System.out.println("Withdrawal amount must be greater than zero.");
             return;
         }
 
         if (account.getBalance() < amount) {
-            System.out.println("❌ Insufficient funds. Your current balance is: $" + account.getBalance());
+            System.out.printf("Insufficient funds. Your current balance is: $%.2f\n", account.getBalance());
             return;
         }
 
         if (amount > 500) {
-            System.out.println("⚠️ Maximum withdrawal limit is $500 per transaction.");
+            System.out.println("Maximum withdrawal limit is $500 per transaction.");
             return;
         }
 
         account.withdraw(amount);
-        System.out.printf("✅ Successfully withdrew $%.2f\n", amount);
+        System.out.printf("Successfully withdrew $%.2f\n", amount);
         System.out.printf("New balance: $%.2f\n", account.getBalance());
     }
 
@@ -153,17 +155,17 @@ class ATM {
         double amount = getValidAmount();
 
         if (amount <= 0) {
-            System.out.println("⚠️ Deposit amount must be greater than zero.");
+            System.out.println("Deposit amount must be greater than zero.");
             return;
         }
 
         if (amount > 1000) {
-            System.out.println("⚠️ Maximum deposit limit is $1000 per transaction.");
+            System.out.println("Maximum deposit limit is $1000 per transaction.");
             return;
         }
 
         account.deposit(amount);
-        System.out.printf("✅ Successfully deposited $%.2f\n", amount);
+        System.out.printf("Successfully deposited $%.2f\n", amount);
         System.out.printf("New balance: $%.2f\n", account.getBalance());
     }
 
@@ -177,14 +179,19 @@ class ATM {
                 String input = scanner.nextLine().trim();
                 double amount = Double.parseDouble(input);
 
+                if (!Double.isFinite(amount)) { // "NaN" and "Infinity" also parse as doubles
+                    System.out.print("Invalid amount. Please enter a valid number: $");
+                    continue;
+                }
+
                 if (amount < 0) {
-                    System.out.print("⚠️ Amount cannot be negative. Please enter a positive amount: $");
+                    System.out.print("Amount cannot be negative. Please enter a positive amount: $");
                     continue;
                 }
 
                 return amount;
             } catch (NumberFormatException e) {
-                System.out.print("⚠️ Invalid amount. Please enter a valid number: $");
+                System.out.print("Invalid amount. Please enter a valid number: $");
             }
         }
     }

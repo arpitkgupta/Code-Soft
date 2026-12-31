@@ -12,7 +12,7 @@ Five small Java programs from the CodSoft Java programming tasks. They run in th
 
 ## Run one
 
-You need Java (JDK) installed. It was last tested on Java 24.
+You need Java 11 or newer (the JDK). It was last tested on Java 24.
 
 ```
 git clone https://github.com/arpitkgupta/Code-Soft.git

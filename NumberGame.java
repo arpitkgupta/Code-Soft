@@ -21,6 +21,7 @@ public class NumberGame {
         int totalRounds = 0;
         int roundsWon = 0;
         int totalAttempts = 0;
+        int attemptsInWins = 0;
 
         boolean playAgain = true;
 
@@ -45,15 +46,16 @@ public class NumberGame {
 
                 // Compare guess with target number
                 if (userGuess == targetNumber) {
-                    System.out.println("🎉 Congratulations! You guessed it correctly!");
+                    System.out.println("Congratulations! You guessed it correctly!");
                     System.out.println("The number was: " + targetNumber);
                     System.out.println("You got it in " + attempts + " attempt(s).");
                     guessedCorrectly = true;
                     roundsWon++;
+                    attemptsInWins += attempts;
                 } else if (userGuess > targetNumber) {
-                    System.out.println("❌ Too high! Try a lower number.");
+                    System.out.println("Too high! Try a lower number.");
                 } else {
-                    System.out.println("❌ Too low! Try a higher number.");
+                    System.out.println("Too low! Try a higher number.");
                 }
 
                 // Show remaining attempts
@@ -64,7 +66,7 @@ public class NumberGame {
 
             // If user didn't guess correctly
             if (!guessedCorrectly) {
-                System.out.println("\n❌ Sorry, you've used all " + MAX_ATTEMPTS + " attempts.");
+                System.out.println("\nSorry, you've used all " + MAX_ATTEMPTS + " attempts.");
                 System.out.println("The correct number was: " + targetNumber);
             }
 
@@ -73,7 +75,7 @@ public class NumberGame {
         }
 
         // Display final score
-        displayFinalScore(totalRounds, roundsWon, totalAttempts);
+        displayFinalScore(totalRounds, roundsWon, totalAttempts, attemptsInWins);
 
         System.out.println("Thanks for playing! Goodbye!");
         scanner.close();
@@ -90,13 +92,13 @@ public class NumberGame {
                 int guess = Integer.parseInt(input);
 
                 if (guess < MIN_NUMBER || guess > MAX_NUMBER) {
-                    System.out.println("⚠️ Please enter a number between " + MIN_NUMBER + " and " + MAX_NUMBER + ": ");
+                    System.out.print("Please enter a number between " + MIN_NUMBER + " and " + MAX_NUMBER + ": ");
                     continue;
                 }
 
                 return guess;
             } catch (NumberFormatException e) {
-                System.out.println("⚠️ Invalid input. Please enter a valid number: ");
+                System.out.print("Invalid input. Please enter a valid number: ");
             }
         }
     }
@@ -111,12 +113,12 @@ public class NumberGame {
             } else if (response.equals("n") || response.equals("no")) {
                 return false;
             } else {
-                System.out.println("⚠️ Please enter 'y' for yes or 'n' for no.");
+                System.out.println("Please enter 'y' for yes or 'n' for no.");
             }
         }
     }
 
-    private static void displayFinalScore(int totalRounds, int roundsWon, int totalAttempts) {
+    private static void displayFinalScore(int totalRounds, int roundsWon, int totalAttempts, int attemptsInWins) {
         System.out.println("\n==================================");
         System.out.println("           FINAL SCORE            ");
         System.out.println("==================================");
@@ -130,7 +132,7 @@ public class NumberGame {
             System.out.printf("Win Percentage: %.1f%%\n", winPercentage);
 
             if (roundsWon > 0) {
-                double avgAttemptsPerWin = (double) totalAttempts / roundsWon;
+                double avgAttemptsPerWin = (double) attemptsInWins / roundsWon;
                 System.out.printf("Average Attempts per Win: %.1f\n", avgAttemptsPerWin);
             }
         }
@@ -141,15 +143,15 @@ public class NumberGame {
             double performance = ((double) roundsWon / totalRounds) * 100;
             String rating;
             if (performance >= 80) {
-                rating = "⭐⭐⭐⭐⭐ Excellent!";
+                rating = "5/5, excellent!";
             } else if (performance >= 60) {
-                rating = "⭐⭐⭐⭐ Good job!";
+                rating = "4/5, good job!";
             } else if (performance >= 40) {
-                rating = "⭐⭐⭐ Fair performance";
+                rating = "3/5, fair performance";
             } else if (performance >= 20) {
-                rating = "⭐⭐ Keep practicing!";
+                rating = "2/5, keep practicing!";
             } else {
-                rating = "⭐ Don't give up!";
+                rating = "1/5, don't give up!";
             }
             System.out.println("Performance Rating: " + rating);
         }
