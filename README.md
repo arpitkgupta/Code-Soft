@@ -1,6 +1,6 @@
 # Code-Soft
 
-Five small Java programs from the CodSoft Java programming tasks. They run in the terminal and need no extra libraries.
+CodSoft is an online programme that sets students small coding tasks. These are my five Java ones. They run in the terminal and need no extra libraries.
 
 | Program | What it does |
 |---|---|
